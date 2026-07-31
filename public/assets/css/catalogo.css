@@ -1,0 +1,100 @@
+/* ================================================================================
+   AURA E-COMMERCE — CSS CATÁLOGO / COLECCIONES
+   Archivo: public/assets/css/catalogo.css
+   Descripción: Estilos específicos para las páginas de tienda (shop.php),
+                colecciones (col-*.php) y sus banners de cabecera.
+   ================================================================================ */
+
+
+/* ================================================================================
+   BANNER DE COLECCIÓN
+   ================================================================================ */
+
+.banner-coleccion {
+    height: 380px;
+    background: var(--color-negro);
+    display: flex;
+    align-items: flex-end;
+    padding-bottom: var(--espacio-2xl);
+    position: relative;
+    overflow: hidden;
+}
+
+.banner-coleccion::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 60%);
+}
+
+.banner-coleccion__texto { position: relative; z-index: 1; }
+
+.banner-coleccion__titulo {
+    font-family: var(--fuente-display);
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    color: var(--color-blanco);
+    font-weight: 400;
+    margin-bottom: var(--espacio-sm);
+}
+
+.banner-coleccion__descripcion { color: rgba(255,255,255,0.7); font-size: 1rem; }
+
+
+/* ================================================================================
+   BARRA DE FILTROS Y BÚSQUEDA
+   ================================================================================ */
+
+.barra-filtros {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--espacio-xl);
+    flex-wrap: wrap;
+    gap: var(--espacio-md);
+}
+
+.barra-filtros__busqueda {
+    display: flex;
+    gap: var(--espacio-sm);
+}
+
+.barra-filtros__busqueda input {
+    width: 260px;
+}
+
+.barra-filtros__categorias {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.contador-productos {
+    font-size: 0.88rem;
+    color: var(--color-gris-texto);
+}
+
+.sin-resultados {
+    text-align: center;
+    padding: 5rem 0;
+}
+
+.sin-resultados__icono {
+    font-size: 3rem;
+    color: var(--color-gris-medio);
+    margin-bottom: var(--espacio-md);
+}
+
+
+/* ================================================================================
+   RESPONSIVE CATÁLOGO
+   ================================================================================ */
+
+@media (max-width: 768px) {
+    .barra-filtros { flex-direction: column; align-items: flex-start; }
+    .barra-filtros__busqueda input { width: 100%; }
+    .productos__grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 480px) {
+    .productos__grid { grid-template-columns: 1fr; }
+}

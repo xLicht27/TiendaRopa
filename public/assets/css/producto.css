@@ -1,0 +1,264 @@
+/* ================================================================================
+   AURA E-COMMERCE — CSS PRODUCTO INDIVIDUAL
+   Archivo: public/assets/css/producto.css
+   Descripción: Estilos para las páginas de detalle de producto (prod-*.php),
+                galería, selector de tallas, proceso de checkout y carrito.
+   ================================================================================ */
+
+
+/* ================================================================================
+   PÁGINA DE PRODUCTO INDIVIDUAL
+   ================================================================================ */
+
+.producto-detalle {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--espacio-3xl);
+    align-items: start;
+    padding: var(--espacio-3xl) 0;
+}
+
+.producto-detalle__galeria {
+    position: sticky;
+    top: 90px;
+    aspect-ratio: 3/4;
+    background: var(--color-gris-claro);
+    overflow: hidden;
+}
+
+.producto-detalle__galeria img { width: 100%; height: 100%; object-fit: cover; }
+
+.producto-detalle__info { padding-top: var(--espacio-xl); }
+
+.producto-detalle__categoria {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--color-acento);
+    margin-bottom: var(--espacio-md);
+}
+
+.producto-detalle__nombre {
+    font-family: var(--fuente-display);
+    font-size: clamp(1.6rem, 3vw, 2.5rem);
+    font-weight: 400;
+    color: var(--color-negro);
+    margin-bottom: var(--espacio-md);
+    line-height: 1.2;
+}
+
+.producto-detalle__precio {
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: var(--color-acento);
+    margin-bottom: var(--espacio-xl);
+}
+
+.producto-detalle__descripcion {
+    font-size: 0.95rem;
+    color: var(--color-gris-texto);
+    line-height: 1.9;
+    margin-bottom: var(--espacio-xl);
+    padding-bottom: var(--espacio-xl);
+    border-bottom: 1px solid var(--color-gris-medio);
+}
+
+
+/* ================================================================================
+   SELECTOR DE TALLAS
+   ================================================================================ */
+
+.tallas__titulo {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: var(--espacio-md);
+}
+
+.tallas__opciones {
+    display: flex;
+    gap: var(--espacio-sm);
+    margin-bottom: var(--espacio-xl);
+    flex-wrap: wrap;
+}
+
+.talla-btn {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--color-gris-medio);
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transicion);
+    background: var(--color-blanco);
+}
+
+.talla-btn:hover,
+.talla-btn.seleccionada {
+    border-color: var(--color-carbon);
+    background: var(--color-carbon);
+    color: var(--color-blanco);
+}
+
+.stock-info { font-size: 0.82rem; color: var(--color-gris-texto); margin-bottom: var(--espacio-xl); }
+.stock-info span { color: var(--color-exito); font-weight: 500; }
+
+.cantidad-input {
+    width: 60px;
+    text-align: center;
+    padding: 0.4rem;
+    border: 1px solid var(--color-gris-medio);
+    font-size: 0.9rem;
+}
+
+
+/* ================================================================================
+   CARRITO DE COMPRAS
+   ================================================================================ */
+
+.carrito__layout {
+    display: grid;
+    grid-template-columns: 1fr 360px;
+    gap: var(--espacio-2xl);
+    align-items: start;
+}
+
+.carrito-vacio { text-align: center; padding: var(--espacio-3xl) 0; }
+.carrito-vacio__icono { font-size: 4rem; color: var(--color-gris-medio); margin-bottom: var(--espacio-lg); }
+
+.tabla-carrito { width: 100%; border-collapse: collapse; }
+
+.tabla-carrito th {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-gris-texto);
+    padding: var(--espacio-md) var(--espacio-lg);
+    border-bottom: 1px solid var(--color-gris-medio);
+    text-align: left;
+}
+
+.tabla-carrito td {
+    padding: var(--espacio-lg);
+    border-bottom: 1px solid var(--color-gris-medio);
+    vertical-align: middle;
+    font-size: 0.92rem;
+}
+
+.carrito-item__imagen {
+    width: 70px;
+    height: 90px;
+    object-fit: cover;
+    background: var(--color-gris-claro);
+}
+
+.carrito-item__nombre { font-weight: 500; }
+
+.enlace-eliminar {
+    color: var(--color-error);
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.resumen-pedido {
+    background: var(--color-gris-claro);
+    padding: var(--espacio-xl);
+    border: 1px solid var(--color-gris-medio);
+    position: sticky;
+    top: 90px;
+}
+
+.resumen-pedido__titulo {
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: var(--espacio-xl);
+    padding-bottom: var(--espacio-md);
+    border-bottom: 1px solid var(--color-gris-medio);
+}
+
+.resumen-linea {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+    margin-bottom: var(--espacio-md);
+    color: var(--color-carbon);
+}
+
+.resumen-total {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 600;
+    font-size: 1.1rem;
+    padding-top: var(--espacio-md);
+    margin-top: var(--espacio-md);
+    border-top: 1px solid var(--color-gris-medio);
+}
+
+
+/* ================================================================================
+   CHECKOUT
+   ================================================================================ */
+
+.checkout__layout {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: var(--espacio-2xl);
+    align-items: start;
+    padding: var(--espacio-2xl) 0;
+}
+
+.checkout__seccion-titulo {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--color-carbon);
+    margin-bottom: var(--espacio-xl);
+    padding-bottom: var(--espacio-md);
+    border-bottom: 1px solid var(--color-gris-medio);
+}
+
+.checkout__item {
+    display: flex;
+    gap: var(--espacio-md);
+    align-items: center;
+    padding: var(--espacio-md) 0;
+    border-bottom: 1px solid var(--color-gris-medio);
+    font-size: 0.9rem;
+}
+
+.checkout__item-imagen {
+    width: 60px;
+    height: 75px;
+    object-fit: cover;
+    background: var(--color-gris-claro);
+    flex-shrink: 0;
+}
+
+.checkout__item-nombre { flex: 1; font-weight: 500; }
+.checkout__item-precio { font-weight: 600; color: var(--color-acento); }
+
+
+/* ================================================================================
+   RESPONSIVE PRODUCTO Y CARRITO
+   ================================================================================ */
+
+@media (max-width: 1024px) {
+    .carrito__layout { grid-template-columns: 1fr; }
+    .checkout__layout { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+    .producto-detalle { grid-template-columns: 1fr; }
+    .producto-detalle__galeria { position: static; aspect-ratio: 1; }
+}

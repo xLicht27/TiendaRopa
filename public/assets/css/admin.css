@@ -1,0 +1,223 @@
+/* ================================================================================
+   AURA E-COMMERCE — CSS ADMINISTRACIÓN
+   Archivo: public/assets/css/admin.css
+   Descripción: Estilos exclusivos del panel de administración: sidebar oscuro,
+                stats cards, tablas de gestión, formularios CRUD y badges.
+   ================================================================================ */
+
+
+/* ================================================================================
+   LAYOUT DEL PANEL ADMIN
+   ================================================================================ */
+
+.admin-layout {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    min-height: calc(100vh - 70px);
+}
+
+.admin-sidebar { background: var(--color-negro); padding: var(--espacio-xl); }
+
+.admin-sidebar__titulo {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: var(--espacio-lg);
+    margin-top: var(--espacio-xl);
+}
+
+.admin-sidebar__menu { display: flex; flex-direction: column; gap: var(--espacio-xs); }
+
+.admin-sidebar__link {
+    display: flex;
+    align-items: center;
+    gap: var(--espacio-md);
+    padding: var(--espacio-sm) var(--espacio-md);
+    color: rgba(255,255,255,0.7);
+    font-size: 0.88rem;
+    border-radius: var(--radio-sm);
+    transition: var(--transicion);
+}
+
+.admin-sidebar__link:hover,
+.admin-sidebar__link.activo {
+    background: rgba(255,255,255,0.08);
+    color: var(--color-blanco);
+}
+
+.admin-contenido { padding: var(--espacio-xl); background: var(--color-gris-claro); }
+
+
+/* ================================================================================
+   TARJETAS Y ESTADÍSTICAS
+   ================================================================================ */
+
+.admin-tarjeta {
+    background: var(--color-blanco);
+    border: 1px solid var(--color-gris-medio);
+    padding: var(--espacio-xl);
+    margin-bottom: var(--espacio-xl);
+}
+
+.admin-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--espacio-lg);
+    margin-bottom: var(--espacio-xl);
+}
+
+.stat-card {
+    background: var(--color-blanco);
+    border: 1px solid var(--color-gris-medio);
+    padding: var(--espacio-xl);
+    text-align: center;
+}
+
+.stat-card__numero {
+    font-family: var(--fuente-display);
+    font-size: 2.5rem;
+    color: var(--color-acento);
+    margin-bottom: var(--espacio-xs);
+}
+
+.stat-card__label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-gris-texto);
+}
+
+
+/* ================================================================================
+   TABLAS ADMINISTRATIVAS
+   ================================================================================ */
+
+.tabla-admin { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+
+.tabla-admin th {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-gris-texto);
+    padding: var(--espacio-md) var(--espacio-lg);
+    border-bottom: 2px solid var(--color-gris-medio);
+    text-align: left;
+}
+
+.tabla-admin td {
+    padding: var(--espacio-md) var(--espacio-lg);
+    border-bottom: 1px solid var(--color-gris-medio);
+}
+
+.tabla-admin tr:hover td { background: var(--color-gris-claro); }
+
+
+/* ================================================================================
+   BADGES Y ETIQUETAS
+   ================================================================================ */
+
+.badge {
+    display: inline-block;
+    padding: 0.25rem 0.7rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.badge--admin   { background: #fdf0c2; color: #8a6d00; }
+.badge--cliente { background: #e8f5e9; color: #2e7d32; }
+
+
+/* ================================================================================
+   FORMULARIO CRUD DE PRODUCTO
+   ================================================================================ */
+
+.admin-form {
+    max-width: 720px;
+}
+
+.admin-form__grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--espacio-lg);
+}
+
+.admin-form__imagen-preview {
+    width: 120px;
+    height: 150px;
+    object-fit: cover;
+    border: 1px solid var(--color-gris-medio);
+    background: var(--color-gris-claro);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    color: var(--color-gris-texto);
+    overflow: hidden;
+}
+
+.admin-form__imagen-preview img { width: 100%; height: 100%; object-fit: cover; }
+
+.admin-form__subida {
+    display: flex;
+    align-items: center;
+    gap: var(--espacio-lg);
+    flex-wrap: wrap;
+}
+
+.admin-acciones-fila {
+    display: flex;
+    gap: var(--espacio-sm);
+    align-items: center;
+}
+
+.enlace-accion {
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.7rem;
+    border: 1px solid transparent;
+    transition: var(--transicion);
+}
+
+.enlace-accion--editar {
+    color: var(--color-carbon);
+    border-color: var(--color-gris-medio);
+}
+
+.enlace-accion--editar:hover {
+    background: var(--color-carbon);
+    color: var(--color-blanco);
+}
+
+.enlace-accion--eliminar {
+    color: var(--color-error);
+    border-color: var(--color-error);
+}
+
+.enlace-accion--eliminar:hover {
+    background: var(--color-error);
+    color: var(--color-blanco);
+}
+
+
+/* ================================================================================
+   RESPONSIVE ADMIN
+   ================================================================================ */
+
+@media (max-width: 1024px) {
+    .admin-layout { grid-template-columns: 1fr; }
+    .admin-sidebar { display: none; }
+    .admin-stats { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 768px) {
+    .admin-stats { grid-template-columns: 1fr; }
+    .admin-form__grid-2 { grid-template-columns: 1fr; }
+}
